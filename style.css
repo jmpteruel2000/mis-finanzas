@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b0b0d;
+  color: #f2f2f2;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---------- Pantalla de PIN ---------- */
+
+.pantalla-pin {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.pantalla-pin .icono {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+
+.pantalla-pin h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pantalla-pin p {
+  color: #a0a0a5;
+  font-size: 14px;
+  margin: 0;
+  max-width: 280px;
+}
+
+.puntos-pin {
+  display: flex;
+  gap: 16px;
+}
+
+.punto-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #666;
+  background: transparent;
+  transition: background 0.1s;
+}
+
+.punto-pin.lleno {
+  background: #0a7a4c;
+  border-color: #0a7a4c;
+}
+
+.punto-pin.error {
+  background: #c0392b;
+  border-color: #c0392b;
+}
+
+.teclado-pin {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.tecla-pin {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: #1c1c1f;
+  color: #f2f2f2;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tecla-pin:active {
+  background: #2c2c30;
+}
+
+.tecla-pin.vacia {
+  background: transparent;
+}
+
+.mensaje-pin {
+  min-height: 18px;
+  color: #c0392b;
+  font-size: 13px;
+}
+
+/* ---------- Contenido principal (de momento, un aviso) ---------- */
+
+.pantalla-principal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  gap: 10px;
+}
+
+.pantalla-principal h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.pantalla-principal p {
+  color: #a0a0a5;
+  font-size: 14px;
+  max-width: 280px;
+  margin: 0;
+}
