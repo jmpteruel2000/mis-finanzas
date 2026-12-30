@@ -1,7 +1,10 @@
 // Permite que la app funcione sin conexión. No descarga ni envía nada:
 // solo guarda una copia de los propios archivos de la app en el teléfono.
-const CACHE = "finanzas-v1";
-const ARCHIVOS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json"];
+const CACHE = "finanzas-v2";
+const ARCHIVOS = [
+  "./", "./index.html", "./style.css", "./manifest.json",
+  "./datos.js", "./pantallas.js", "./app.js",
+];
 
 self.addEventListener("install", (evento) => {
   evento.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ARCHIVOS)));

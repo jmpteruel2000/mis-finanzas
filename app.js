@@ -49,18 +49,6 @@ function crearPantallaPin({ titulo, subtitulo }) {
   return contenedor;
 }
 
-function mostrarPantallaPrincipal() {
-  elementoApp.innerHTML = "";
-  const contenedor = document.createElement("div");
-  contenedor.className = "pantalla-principal";
-  contenedor.innerHTML = `
-    <h1>Base de la app instalada ✅</h1>
-    <p>Esta es la base: el código PIN y la instalación en el iPhone ya funcionan.
-    Las funciones de gastos e ingresos llegan en la próxima fase.</p>
-  `;
-  elementoApp.appendChild(contenedor);
-}
-
 function pedirPinParaCrear() {
   let primerPin = null;
 
@@ -80,7 +68,7 @@ function pedirPinParaCrear() {
       async (pin, mostrarError) => {
         if (pin === primerPin) {
           await guardarPin(pin);
-          mostrarPantallaPrincipal();
+          construirPantallaPrincipal();
         } else {
           mostrarError("No coincide. Vamos a empezar de nuevo.");
           setTimeout(pedirPrimerIntento, 900);
@@ -97,7 +85,7 @@ function pedirPinParaEntrar() {
     { titulo: "Introduce tu PIN", subtitulo: "" },
     async (pin, mostrarError) => {
       if (await pinEsCorrecto(pin)) {
-        mostrarPantallaPrincipal();
+        construirPantallaPrincipal();
       } else {
         mostrarError("PIN incorrecto.");
         setTimeout(() => pedirPinParaEntrar(), 700);
